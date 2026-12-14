@@ -1,0 +1,13 @@
+{
+    "reference_rows": 23472,
+    "current_prediction_events": 100,
+    "reference_duplicate_rows": 290,
+    "current_duplicate_rows": 0,
+    "current_missing_cells": 0,
+    "features_with_moderate_or_notable_PSI": 3,
+    "prediction_PSI": 3.9159394165795876,
+    "prediction_PSI_interpretation": "Notable shift",
+    "labeled_predictions": 100,
+    "MAE_after_labels_available": 6.001023268201934,
+    "RMSE_after_labels_available": 8.852519773021175
+}

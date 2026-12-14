@@ -1,0 +1,22 @@
+{
+    "workflow": "Beijing PM2.5 end-to-end MLOps workflow",
+    "created_utc": "2026-12-14T12:48:51.170408+00:00",
+    "project_root": "C:\\Users\\Wasim\\Beijing_PM25_mlops",
+    "target": "target_pm25_next_hour",
+    "training_rows": 23472,
+    "test_rows": 5031,
+    "feature_count": 4,
+    "features": [
+        "PM2.5",
+        "pm25_lag1",
+        "pm25_lag2",
+        "hour_of_day"
+    ],
+    "model_file": "models/pm25_model.joblib",
+    "model_metadata": "models/metadata.json",
+    "mlflow_tracking_directory": "mlruns/",
+    "docker_image": "beijing-pm25-api:orchestrated-final",
+    "docker_build_skipped_locally": true,
+    "docker_skip_reason": "docker CLI not found (no Docker Desktop/WSL here)",
+    "status": "completed (docker build skipped locally: no Docker CLI; image built/published by GitHub Actions)"
+}
