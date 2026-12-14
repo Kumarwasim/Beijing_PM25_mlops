@@ -60,7 +60,10 @@ else:
 print("Missing hourly timestamps:", len(missing_hours))
 
 
-clean_path = OUT / "data/processed/aotizhongxin_quality_cleaned.csv"
+# Practical 09 prerequisite fix: OUT already ends in data/processed, and
+# prepare_features.py expects this exact filename. The old value created a
+# nested data/processed/data/processed path with a different filename.
+clean_path = OUT / "aotizhongxin_quality_clean.csv"
 report_path = REPORTS / "practical03_quality_report.txt"
 clean.to_csv(clean_path, index=False)
 lines = [

@@ -29,11 +29,13 @@ FEATURES = ["PM2.5", "pm25_lag1", "pm25_lag2", "hour_of_day"]
 TARGET = "target_pm25_next_hour"
 required = FEATURES + [TARGET]
 for name, frame in [("train", train), ("validation", valid), ("test", test)]:
+    # Practical 09 prerequisite fix: these checks must stay INSIDE the loop,
+    # otherwise only the last split (test) is actually validated.
     missing = [c for c in required if c not in frame.columns]
-if missing:
-    raise ValueError(f"{name} is missing columns: {missing}")
-if frame[TARGET].isna().any():
-    raise ValueError(f"{name} contains missing target values")
+    if missing:
+        raise ValueError(f"{name} is missing columns: {missing}")
+    if frame[TARGET].isna().any():
+        raise ValueError(f"{name} contains missing target values")
 X_train, y_train = train[FEATURES], train[TARGET]
 X_valid, y_valid = valid[FEATURES], valid[TARGET]
 X_test, y_test = test[FEATURES], test[TARGET]

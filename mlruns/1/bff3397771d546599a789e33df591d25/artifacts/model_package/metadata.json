@@ -1,0 +1,25 @@
+{
+    "project": "Beijing PM2.5 one-hour-ahead forecasting",
+    "station": "Aotizhongxin",
+    "target_column": "target_pm25_next_hour",
+    "feature_columns": [
+        "PM2.5",
+        "pm25_lag1",
+        "pm25_lag2",
+        "hour_of_day"
+    ],
+    "model_name": "Ridge",
+    "alpha": 1.0,
+    "training_rows": 23472,
+    "test_rows": 5031,
+    "MAE": 10.685060005820423,
+    "RMSE": 19.75034579660326,
+    "training_csv_sha256": "6a4abc0c255fc0afa066bc3dd7859c19258b3d8dddefbd8f68b4f544cd75ccb5",
+    "test_csv_sha256": "b219e946314ea092d2c3f623a86d61dc09474908183625cf80c9b2bd186fb9b5",
+    "python_version": "3.14.4",
+    "pandas_version": "3.1.2",
+    "scikit_learn_version": "1.10.0",
+    "joblib_version": "1.6.0",
+    "created_utc": "2026-12-14T12:47:49.689167+00:00",
+    "mlflow_run_id": "bff3397771d546599a789e33df591d25"
+}
