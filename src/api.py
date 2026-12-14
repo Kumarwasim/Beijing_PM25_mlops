@@ -156,7 +156,9 @@ app = FastAPI(
 @app.get("/")
 def home():
     return {
-        "message": "Beijing PM2.5 Prediction API is running",
+        # Practical 12 §12 deliberate change (second CI run trigger):
+        # message updated from "...Prediction API is running".
+        "message": "Beijing PM2.5 API is ready",
         "documentation": "/docs"
     }
 

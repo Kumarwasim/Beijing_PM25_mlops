@@ -49,7 +49,8 @@ def test_home_endpoint():
     # GET / should confirm the service is running.
     response = client.get("/")
     assert response.status_code == 200
-    assert "API is running" in response.json()["message"]
+    # Updated for Practical 12 §12 deliberate home-message change.
+    assert "API is ready" in response.json()["message"]
 
 
 def test_health_endpoint():
