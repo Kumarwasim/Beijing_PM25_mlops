@@ -1,0 +1,17 @@
+# Practical 11: .dockerignore - files Docker must NOT send in the build
+# context. This only excludes files from the image build; nothing is
+# deleted from the PC. models/ is deliberately NOT excluded below.
+.venv/
+.git/
+.dvc/
+mlruns/
+data/
+notebooks/
+reports/
+tests/
+__pycache__/
+*.pyc
+.env
+*.ipynb
+mlflow.db
+predictions_for_mlflow.csv

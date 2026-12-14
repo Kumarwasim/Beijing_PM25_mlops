@@ -1,0 +1,27 @@
+# ==========================================================================
+# Practical 13 - Render Blueprint (optional one-click alternative).
+#
+# The manual's primary route is the Render dashboard:
+#   New -> Web Service -> Existing Image ->
+#   ghcr.io/kumarwasim/beijing-pm25-api:<commit-tag from Practical 12 CI>
+#   Health Check Path: /health
+# This blueprint encodes the same settings so the service can also be
+# created from the repo. Notes:
+#   * runtime: image  -> Render pulls the prebuilt GHCR image, it does
+#     NOT build from source (that image is built/published by CI/CD).
+#   * Prefer a commit-specific tag over :latest for a controlled,
+#     traceable deployment; update the tag here when redeploying.
+#   * If the GHCR package is private, add a registry credential in the
+#     Render dashboard (read:packages token) - never commit tokens.
+#   * Render sets $PORT automatically; the Dockerfile CMD reads it.
+#   * Free plan: spins down after ~15 min idle, ephemeral filesystem.
+# ==========================================================================
+services:
+  - type: web
+    name: beijing-pm25-api
+    runtime: image
+    image:
+      url: ghcr.io/kumarwasim/beijing-pm25-api:latest
+    plan: free
+    region: singapore
+    healthCheckPath: /health
